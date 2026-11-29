@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Trail Sheet</title>
+
+<style>
+
+@page{
+    size:A4 portrait;
+    margin:0;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#fff;
+}
+
+.sheet{
+    width:210mm;
+    height:297mm;
+    padding:18mm;
+}
+
+.form{
+    width:100%;
+    height:100%;
+    border:1.5px solid #000;
+    position:relative;
+}
+
+/* HEADER */
+
+.header{
+    height:110px;
+    border-bottom:2px solid #000;
+    position:relative;
+}
+
+.top-left{
+    position:absolute;
+    left:8px;
+    top:5px;
+    font-size:11px;
+    line-height:15px;
+}
+
+.top-right{
+    position:absolute;
+    right:10px;
+    top:5px;
+    text-align:right;
+    font-size:11px;
+}
+
+.office{
+    position:absolute;
+    left:8px;
+    top:48px;
+    font-size:18px;
+}
+
+.office strong{
+    font-size:20px;
+}
+
+.control{
+    position:absolute;
+    right:150px;
+    top:55px;
+    font-size:18px;
+}
+
+.control strong{
+    font-size:22px;
+}
+
+/* TO SECTION */
+
+.to-section{
+    height:345px;
+    border-bottom:1px solid #000;
+    position:relative;
+}
+
+.to-label{
+    position:absolute;
+    left:5px;
+    top:3px;
+    font-weight:bold;
+}
+
+.vertical{
+    position:absolute;
+    left:0;
+    top:0;
+    width:58px;
+    height:100%;
+    border-right:1px solid #000;
+}
+
+.vertical-title{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    position:absolute;
+    left:12px;
+    top:30px;
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:8px;
+}
+
+.vertical-sub{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    position:absolute;
+    right:4px;
+    top:45px;
+    font-size:12px;
+}
+
+.recipients{
+    margin-left:60px;
+    padding:35px 15px 0;
+    display:flex;
+    justify-content:space-between;
+}
+
+.col{
+    width:31%;
+}
+
+.col-title{
+    font-size:18px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.person{
+    display:flex;
+    margin-bottom:18px;
+    align-items:flex-start;
+}
+
+.box{
+    width:34px;
+    height:34px;
+    border:1px solid #000;
+    margin-right:8px;
+    flex-shrink:0;
+}
+
+.name{
+    font-size:14px;
+    line-height:1.2;
+}
+
+.name strong{
+    font-size:18px;
+}
+
+/* SUBJECT */
+
+.subject{
+    height:230px;
+    border-bottom:1px solid #000;
+    position:relative;
+}
+
+.subject-label{
+    position:absolute;
+    left:3px;
+    top:2px;
+    font-weight:bold;
+}
+
+.subject-content{
+    text-align:center;
+    padding-top:45px;
+}
+
+.subject-content h2{
+    font-size:24px;
+    margin:0;
+    width:80%;
+    margin:auto;
+    line-height:1.4;
+}
+
+.subject-line{
+    width:75%;
+    border-bottom:2px solid #000;
+    margin:20px auto 60px;
+}
+
+.actions{
+    display:flex;
+    justify-content:center;
+    gap:140px;
+}
+
+.action{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* REMARKS */
+
+.remarks{
+    height:155px;
+    border-bottom:1px solid #000;
+    position:relative;
+}
+
+.remarks-title{
+    position:absolute;
+    left:5px;
+    top:2px;
+    font-weight:bold;
+    font-size:12px;
+}
+
+.remark-line{
+    width:70%;
+    border-bottom:1px solid #999;
+    margin:34px auto 0;
+}
+
+.signatory{
+    text-align:center;
+    margin-top:40px;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:underline;
+}
+
+.date{
+    position:absolute;
+    right:160px;
+    bottom:8px;
+}
+
+/* LOG TABLE */
+
+.log{
+    height:60px;
+}
+
+.log table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.log td{
+    border:1px solid #000;
+    height:60px;
+    font-size:12px;
+    vertical-align:top;
+    padding:3px;
+}
+
+/* FOOTER */
+
+.footer{
+    height:165px;
+    position:relative;
+}
+
+.footer-line{
+    width:76%;
+    border-bottom:1px solid #999;
+    margin:22px auto;
+}
+
+.slogan{
+    position:absolute;
+    bottom:5px;
+    width:100%;
+    text-align:center;
+    font-size:28px;
+    font-weight:900;
+    color:#0d24ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sheet">
+
+<div class="form">
+
+    <div class="header">
+
+        <div class="top-left">
+            DO NOT DETACH<br>
+            Always place on top of documents
+        </div>
+
+        <div class="top-right">
+            TESDA-QP-02-F02<br>
+            Rev. No. 00 - 01/15/2021
+        </div>
+
+        <div class="office">
+            Originating Office:
+            <strong><?= $office ?></strong>
+        </div>
+
+        <div class="control">
+            Control No.:
+            <strong><?= $control_no ?></strong><br>
+
+            Date and Time Received:
+            <strong><?= $received ?></strong>
+        </div>
+
+    </div>
+
+    <div class="to-section">
+
+        <div class="to-label">TO:</div>
+
+        <div class="vertical">
+            <div class="vertical-title">
+                TRAIL SHEET
+            </div>
+
+            <div class="vertical-sub">
+                Track, Route, Act Immediately and Look-Up
+            </div>
+        </div>
+
+        <div class="recipients">
+
+            <!-- COLUMN 1 -->
+            <div class="col">
+
+                <div class="col-title">Technical Unit</div>
+
+                <?php
+                $technical = [
+                    "Giovanni G. Ventura",
+                    "Jezh Christian T. Rivera",
+                    "Rosana B. Reyes",
+                    "Analiza E. Jayona",
+                    "Others"
+                ];
+
+                foreach($technical as $p){
+                ?>
+                <div class="person">
+                    <div class="box"></div>
+                    <div class="name"><strong><?= $p ?></strong></div>
+                </div>
+                <?php } ?>
+
+            </div>
+
+            <!-- COLUMN 2 -->
+            <div class="col">
+
+                <div class="col-title">
+                    Finance & Admin.<br>
+                    Services Unit
+                </div>
+
+                <?php
+                $finance = [
+                    "Annette B. Acorda",
+                    "John Reighnell R. Buenaventura",
+                    "Rayza B. Magora",
+                    "Mario G. Hertrudes",
+                    "Others"
+                ];
+
+                foreach($finance as $p){
+                ?>
+                <div class="person">
+                    <div class="box"></div>
+                    <div class="name"><strong><?= $p ?></strong></div>
+                </div>
+                <?php } ?>
+
+            </div>
+
+            <!-- COLUMN 3 -->
+            <div class="col">
+
+                <?php
+                $others = [
+                    "Felicidad A. Badajos",
+                    "Francisco Gringo Tagabi",
+                    "Editha B. Mansion",
+                    "Venancio T. Balisi"
+                ];
+
+                foreach($others as $p){
+                ?>
+                <div class="person">
+                    <div class="box"></div>
+                    <div class="name"><strong><?= $p ?></strong></div>
+                </div>
+                <?php } ?>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="subject">
+
+        <div class="subject-label">SUBJECT:</div>
+
+        <div class="subject-content">
+
+            <h2>
+                <?= $subject ?>
+            </h2>
+
+            <div class="subject-line"></div>
+
+            <div class="actions">
+
+                <div class="action">
+                    <div class="box"></div>
+                    For Information / Guidance
+                </div>
+
+                <div class="action">
+                    <div class="box"></div>
+                    For Appropriate Action
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="remarks">
+
+        <div class="remarks-title">REMARKS:</div>
+
+        <div class="remark-line"></div>
+        <div class="remark-line"></div>
+
+        <div class="signatory">
+            GENARO RONALD C. IBAY
+        </div>
+
+        <div class="date">
+            Date: ___________
+        </div>
+
+    </div>
+
+    <div class="log">
+
+        <table>
+
+            <tr>
+                <td width="6%">Date &<br>Time<br>Received</td>
+                <td width="16%">Received By:</td>
+                <td width="56%">Action Needed</td>
+                <td width="22%">Remarks:</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="footer">
+
+        <div class="footer-line"></div>
+        <div class="footer-line"></div>
+        <div class="footer-line"></div>
+        <div class="footer-line"></div>
+
+        <div class="slogan">
+            Cagayan, Kaya Natin Yan!
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>
