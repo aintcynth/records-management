@@ -3,25 +3,23 @@
 There are three independent things you can roll back. Use the one that matches the problem.
 
 ## 1. A bad code change (Git)
-Every milestone is tagged. List restore points:
-
-```bash
-git tag --list "restore-*"
-```
+Restore point **1.0.0** is commit `4996126` on branch `nextjs-supabase` (the tag `restore-1.0.0-initial` exists locally where it was
+built, but could not be pushed to GitHub — create it yourself with `git tag -a restore-1.0.0-initial 4996126 && git push --tags`).
+List tags with `git tag --list "restore-*"`.
 
 Look at a restore point without changing anything:
 ```bash
-git diff restore-1.0.0-initial..HEAD --stat
+git diff 4996126..HEAD --stat
 ```
 
 Go back to it **safely** (keeps history, creates a new "undo" commit):
 ```bash
-git revert --no-edit restore-1.0.0-initial..HEAD
+git revert --no-edit 4996126..HEAD
 git push
 ```
 Emergency only (rewrites history — others must re-clone):
 ```bash
-git reset --hard restore-1.0.0-initial && git push --force-with-lease
+git reset --hard 4996126 && git push --force-with-lease
 ```
 Before starting risky work, make a new restore point:
 ```bash
