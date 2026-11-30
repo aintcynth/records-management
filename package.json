@@ -1,0 +1,35 @@
+{
+  "name": "records-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Documents Tracking / Records Management System (Next.js + Supabase on Vercel)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "create-admin": "node --env-file=.env.local scripts/create-admin.mjs",
+    "import-mysql": "node --env-file=.env.local scripts/import-mysql.mjs",
+    "restore-backup": "node --env-file=.env.local scripts/restore-backup.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "csv-parse": "^5.5.6",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
