@@ -26,12 +26,34 @@ npm run dev                     # http://localhost:3000
 3. Deploy. Then create your admin (step 2 command works against the same Supabase project).
 
 ## 4. Move the old data
-In phpMyAdmin export `tbl_users`, `tbl_incoming`, `tbl_outgoing` as **CSV with column names in the first line**, then:
+Use the phpMyAdmin **SQL dump** of the old database (Export -> SQL). Do these in order.
+
+**Step 0 - database must be current.** New project: run `supabase/schema.sql`. Project created earlier: also run
+`supabase/migrations/001_legacy_duplicates.sql` once (the old data contains control numbers that were issued twice,
+so uniqueness is now enforced only for records created in the new app).
+
+**Step 1 - check (changes nothing):**
 ```bash
-npm run import-mysql -- --users tbl_users.csv --incoming tbl_incoming.csv --outgoing tbl_outgoing.csv
+npm run import-mysql -- --sql path/to/dump.sql --dry-run
 ```
-Existing PHP password hashes keep working (users log in with their old passwords). Re-running is safe.
-Old PDFs are not copied automatically — re-upload them with each record's **Upload** button.
+It prints the counts and writes `legacy-import-report.json` listing every date it had to repair and every record
+that had an uploaded file on the old host.
+
+**Step 2 - import, either way:**
+- *Direct* (needs `.env.local`): `npm run import-mysql -- --sql path/to/dump.sql`
+  Refuses to run if the document tables already have rows, so it can't create doubles.
+- *No terminal keys needed*: `npm run import-mysql -- --sql path/to/dump.sql --emit-sql legacy-import`
+  then open each file in `legacy-import/` **in order** (`1_users`, `2_incoming_01..`, `3_outgoing_01..`) and run it in
+  Supabase **SQL Editor**. Each file is about 1.2 MB; run each one once.
+
+What happens to the data:
+- Old PHP password hashes keep working: users sign in with their old passwords. A user with the same username that
+  you already created in Supabase is replaced by the old profile and password.
+- Control numbers that appear more than once in the old data (all rows are kept, nothing merged) are flagged
+  `legacy_duplicate`. New records still get unique numbers.
+- Dates stored as text are converted. A few malformed ones are repaired or defaulted and listed in the report.
+- **Uploaded PDFs are not in a SQL dump.** The report lists which records had one; re-upload with each record's **Upload** button.
+- Outgoing records almost all have no "date sent", so they appear in the outgoing pending queue exactly as in the old system.
 
 ## Roles
 | Level | Role | Can |
@@ -44,8 +66,7 @@ The original login sent each level to its own folder (`Admin/`, `Director/`, `Us
 GitHub repo, so I could not see how their rights differed. Tell me the intended differences and I'll enforce them.
 
 ## Open questions to confirm
-- `ind_docres` meaning and the exact incoming "pending" rule (see `CLAUDE.md`). The old registration handler
-  `includes/dts_reg.inc.php` was missing from the repo; upload it or an SQL dump if you want these matched exactly.
+- User levels 2 and 3 currently have identical access (the old `Admin/`, `Director/`, `User/` folders were never in the repo).
 - Trail sheet staff names are hard-coded in `src/lib/trail.ts` (as in the original) — edit when staff change.
 
 See `ROLLBACK.md` for undoing code, deployments or data, and `CLAUDE.md` for the old-to-new file map.

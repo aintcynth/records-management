@@ -43,8 +43,13 @@ Column mapping (MySQL -> Postgres) lives in `scripts/import-mysql.mjs`.
 - Run `npx tsc --noEmit` and `npx next build` before declaring work done.
 
 ## Known gaps / assumptions (keep updated)
-- `includes/dts_reg.inc.php` (the old registration handler) is **not in the repo**, so two old columns are inferred:
-  `ind_docres` -> `filed`, and deadline-yes/no is derived from whether `ind_docdod` has a date.
-- Old uploaded PDFs are not migrated automatically (they are on the old host).
-- Incoming "pending" = no directives (`remarks` empty). The old rule also counted `ind_docres = 'No'`.
+- `includes/dts_reg.inc.php` and the `Admin/ Director/ User/` folders are **not in the repo**; levels 2 and 3 are identical.
+- RESOLVED by the real dump (2026-12-01): `ind_docfld` is the "filed" flag; `ind_docded='Yes'` + `ind_docdod` is the deadline;
+  incoming "pending" = `remarks` empty (every `ind_docres='No'` row also has empty remarks, so the old OR-rule is equivalent).
+- Old uploaded PDFs are not migrated (they are on the old host). 0 incoming and 32 outgoing records referenced a file.
+- The old data has 46 incoming / 93 outgoing rows whose control number was issued twice. They are kept and flagged
+  `legacy_duplicate`; the unique index on `ctrl_num` only covers rows where that flag is false.
+- 7,191 of 7,192 outgoing records have no `date_sent`, so they are all "pending" (same as the old system's counter).
+- Outgoing document number: the old app displayed `oud_docnum`; `oud_doccnt` is unreliable and is ignored.
+- Outgoing types in old data not offered by the dropdown (e.g. "Notice of Meeting") still display, but are not in the type filter.
 - Only incoming has a trail sheet (matches the original).
