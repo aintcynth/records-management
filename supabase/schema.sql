@@ -25,10 +25,11 @@ create table if not exists public.incoming_documents (
   ctrl_year      smallint not null,            -- 2-digit year, e.g. 26
   ctrl_series    integer  not null,            -- running number within the year
   ctrl_alpha     text,                         -- A, B, ... AA when a document is "inserted"
-  ctrl_num       text not null unique,         -- 26-0001 or 26-0001-A
+  ctrl_num       text not null,                -- 26-0001 or 26-0001-A (unique unless legacy_duplicate)
+  legacy_duplicate boolean not null default false, -- imported record that shares a control no. with an older one
   doc_type       text not null,
   subject        text not null,
-  origin         text not null,                -- "From"
+  origin        text not null,                -- "From"
   source         text not null check (source in ('E-mail', 'Personal')),
   received_by    text not null,
   date_received  date not null default ((now() at time zone 'Asia/Manila')::date),
@@ -46,7 +47,11 @@ create table if not exists public.incoming_documents (
   created_at     timestamptz not null default now()
 );
 
-create index if not exists incoming_order_idx    on public.incoming_documents (ctrl_year desc, ctrl_series desc);
+-- Control numbers stay unique for everything created in this app. The old PHP system let ~135 numbers be
+-- issued twice (race condition); those imported rows are flagged legacy_duplicate and kept, not merged.
+create unique index if not exists incoming_ctrl_num_uniq on public.incoming_documents (ctrl_num) where not legacy_duplicate;
+
+create index if not exists incoming_order_idx   on public.incoming_documents (ctrl_year desc, ctrl_series desc);
 create index if not exists incoming_received_idx on public.incoming_documents (date_received);
 create index if not exists incoming_addressee_idx on public.incoming_documents (addressee);
 
@@ -55,9 +60,10 @@ create table if not exists public.outgoing_documents (
   ctrl_year      smallint not null,
   ctrl_series    integer  not null,
   ctrl_alpha     text,
-  ctrl_num       text not null unique,
+  ctrl_num       text not null,
+  legacy_duplicate boolean not null default false,
   doc_type       text not null,
-  doc_count      integer not null,             -- running document number per type per year
+  doc_count      integer not null,            -- running document number per type per year
   doc_alpha      text,                         -- letter when inserted, e.g. "12 - A"
   doc_number     text not null,                -- display value: "12" or "12 - A"
   subject        text not null,
@@ -70,6 +76,8 @@ create table if not exists public.outgoing_documents (
   created_by     bigint references public.users (id) on delete set null,
   created_at     timestamptz not null default now()
 );
+
+create unique index if not exists outgoing_ctrl_num_uniq on public.outgoing_documents (ctrl_num) where not legacy_duplicate;
 
 create index if not exists outgoing_order_idx on public.outgoing_documents (ctrl_year desc, ctrl_series desc);
 create index if not exists outgoing_date_idx  on public.outgoing_documents (date_document);

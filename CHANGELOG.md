@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 2026-12-01 (restore point: commit b485064, the state before this change)
+Migration of the real production dump (13,863 incoming, 7,192 outgoing, 16 users).
+- `scripts/import-mysql.mjs` now reads the phpMyAdmin `.sql` dump directly (was CSV): `--dry-run`, `--emit-sql DIR`, direct import.
+  Shared conversion in `scripts/_legacy.mjs` (parser cross-checked field-by-field against an independent parser).
+- Schema: `legacy_duplicate` flag; `ctrl_num` uniqueness is now a partial unique index. Upgrade with
+  `supabase/migrations/001_legacy_duplicates.sql`.
+- Tolerant date repair for malformed legacy dates, each logged to `legacy-import-report.json`.
+- Tested against a real Postgres engine (PGlite): fresh schema and upgrade path, counts, constraints, idempotent user upsert.
+- Scripts no longer need `node --env-file`; `.env.local` is read if present. Removed the `csv-parse` dependency.
+
 ## 1.0.0 — 2026-11-29 (restore point: `restore-1.0.0-initial`)
 Initial port of the PHP/MySQL Documents Tracking System to Next.js 15 + Supabase, built from
 `aintcynth/records-management` @ 592ca41.
