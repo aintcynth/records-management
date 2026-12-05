@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 - 2026-12-05 (restore point: commit acca960, the state before this change)
+Text-encoding fix for migrated data.
+- The old PHP app stored UTF-8 text in latin1 tables, so the dump contained garbled text ("NiÃ±o"). `scripts/_legacy.mjs`
+  now repairs it during conversion (284 fields repaired; 3 fields ending in a truncated closing quote are left as-is).
+- `supabase/migrations/002_fix_legacy_encoding.sql`: run once if you already imported the first version. Idempotent,
+  leaves correct text untouched. Tested in PGlite: repaired data is identical to a fresh corrected import.
+
 ## 1.1.0 - 2026-12-01 (restore point: commit b485064, the state before this change)
 Migration of the real production dump (13,863 incoming, 7,192 outgoing, 16 users).
 - `scripts/import-mysql.mjs` now reads the phpMyAdmin `.sql` dump directly (was CSV): `--dry-run`, `--emit-sql DIR`, direct import.

@@ -53,3 +53,6 @@ Column mapping (MySQL -> Postgres) lives in `scripts/import-mysql.mjs`.
 - Outgoing document number: the old app displayed `oud_docnum`; `oud_doccnt` is unreliable and is ignored.
 - Outgoing types in old data not offered by the dropdown (e.g. "Notice of Meeting") still display, but are not in the type filter.
 - Only incoming has a trail sheet (matches the original).
+- Old data is double-encoded (UTF-8 bytes stored in latin1 columns). `scripts/_legacy.mjs` repairs it on import;
+  `supabase/migrations/002_fix_legacy_encoding.sql` repairs an already-imported database. 3 `ind_docsub` values end in a
+  truncated quote (`â€`) that cannot be recovered.
